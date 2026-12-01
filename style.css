@@ -1,0 +1,234 @@
+:root {
+    --bg-color: #000000;
+    --card-bg: #1a1a1a;
+    --text-color: #FFFFFF;
+    --text-muted: #888888;
+    --accent-color: #1E90FF;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --grid-gap: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* --- APPLE-STYLE NAVIGATION --- */
+.apple-nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 24px;
+    background-color: rgba(26, 26, 26, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 12px 32px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.apple-nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease;
+}
+
+.apple-nav a:hover {
+    color: var(--accent-color);
+}
+
+/* --- SISTEMA A GRIGLIA --- */
+.container {
+    padding: 0 4vw;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--grid-gap);
+}
+
+.col-1-4 { grid-column: 1 / 5; }
+.col-5-8 { grid-column: 5 / 9; }
+.col-9-12 { grid-column: 9 / 13; }
+.col-1-8 { grid-column: 1 / 9; }
+.col-1-12 { grid-column: 1 / 13; }
+
+/* --- HERO SECTION --- */
+.hero {
+    padding-top: 25vh;
+    padding-bottom: 15vh;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10vh;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 6vw, 7rem);
+    font-weight: 500;
+
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+}
+
+.bio .subtitle {
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    text-transform: none;
+}
+
+.bio p {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+/* --- TITOLI SEZIONI --- */
+.section-title h2 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* --- ABOUT SECTION --- */
+.about {
+    margin-bottom: 15vh;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10vh;
+}
+
+.about p {
+    font-size: 1.1rem;
+    color: #d0d0d0;
+    margin-bottom: 1.5rem;
+}
+
+/* --- ARCHIVIO PROGETTI (CARDS) --- */
+.archive {
+    margin-bottom: 15vh;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--grid-gap);
+    margin-top: 2rem;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid transparent;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.project-card h3 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.project-card p {
+    font-size: 1rem;
+    color: #d0d0d0;
+    margin-bottom: 2rem;
+    flex-grow: 1; /* Spinge i tools in basso */
+}
+
+.card-tools {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* --- FOOTER / CONTATTI --- */
+.contact {
+    padding: 10vh 0 15vh;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.giant-email {
+    display: inline-block;
+    font-size: clamp(2rem, 5vw, 6rem);
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s;
+    word-break: break-all;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.giant-email:hover {
+    color: var(--accent-color);
+}
+
+/* --- ANIMAZIONI ENTRATA --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.delay-1 { transition-delay: 0.1s; }
